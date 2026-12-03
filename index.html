@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <!-- Makes the website look good on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="theme-color" content="#ffdce8" />
+
+  <title>For Aaduu 🤍</title>
+
+
+  <!-- =====================================================
+       GOOGLE FONT
+       ===================================================== -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap"
+    rel="stylesheet"
+  >
+
+
+  <!-- =====================================================
+       CSS
+       ===================================================== -->
+
+  <style>
+
+    /* =====================================================
+       EASY CUSTOMIZATION
+
+       Change these colors if you want.
+       ===================================================== */
+
+    :root {
+      --background: #fff5f8;
+      --pink: #ffdce8;
+      --pink-light: #fff0f5;
+      --pink-dark: #e58baa;
+
+      --text: #49373f;
+      --text-soft: #806971;
+
+      --white: rgba(255, 255, 255, 0.82);
+
+      --shadow:
+        0 20px 70px rgba(194, 105, 135, 0.13);
+
+      --radius: 28px;
+    }
+
+
+    /* =====================================================
+       BASIC RESET
+       ===================================================== */
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+
+    body {
+      min-height: 100vh;
+
+      font-family:
+        "DM Sans",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+      color: var(--text);
+
+      background:
+        radial-gradient(
+          circle at 15% 10%,
+          rgba(255,255,255,0.95) 0%,
+          transparent 25%
+        ),
+
+        radial-gradient(
+          circle at 85% 30%,
+          rgba(255,255,255,0.8) 0%,
+          transparent 25%
+        ),
+
+        linear-gradient(
+          135deg,
+          #fff8fa 0%,
+          var(--pink) 50%,
+          #fff1f5 100%
+        );
+
+      overflow-x: hidden;
+    }
+
+
+    /* Small dotted texture */
+    body::before {
+      content: "";
+
+      position: fixed;
+
+      inset: 0;
+
+      pointer-events: none;
+
+      background-image:
+        radial-gradient(
+          circle,
+          rgba(229,139,170,0.15) 1px,
+          transparent 1.5px
+        );
+
+      background-size: 34px 34px;
+
+      opacity: 0.3;
+
+      z-index: -1;
+    }
+
+
+    /* =====================================================
+       MUSIC BUTTON
+       ===================================================== */
+
+    .music-button {
+
+      position: fixed;
+
+      top: 20px;
+      right: 20px;
+
+      width: 44px;
+      height: 44px;
+
+      border: 1px solid rgba(229,139,170,0.25);
+
+      border-radius: 50%;
+
+      background:
+        rgba(255,255,255,0.75);
+
+      backdrop-filter: blur(15px);
+
+      color: var(--pink-dark);
+
+      font-size: 16px;
+
+      cursor: pointer;
+
+      z-index: 100;
+
+      box-shadow:
+        0 10px 35px rgba(194,105,135,0.12);
+
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+
+    .music-button:hover {
+
+      transform:
+        translateY(-2px)
+        scale(1.03);
+
+      box-shadow:
+        0 14px 40px rgba(194,105,135,0.2);
+    }
+
+
+    .music-button:active {
+      transform: scale(0.92);
+    }
+
+
+    /* When music is playing */
+    .music-button.playing {
+
+      animation:
+        musicPulse 1.8s ease-in-out infinite;
+    }
+
+
+    @keyframes musicPulse {
+
+      0%,
+      100% {
+        box-shadow:
+          0 10px 35px rgba(194,105,135,0.12);
+      }
+
+      50% {
+        box-shadow:
+          0 10px 40px rgba(229,139,170,0.35);
+      }
+    }
+
+
+
+    /* =====================================================
+       FLOATING PETALS
+       ===================================================== */
+
+    .petals {
+
+      position: fixed;
+
+      inset: 0;
+
+      overflow: hidden;
+
+      pointer-events: none;
+
+      z-index: 0;
+    }
+
+
+    .petal {
+
+      position: absolute;
+
+      top: -30px;
+
+      width: 8px;
+      height: 13px;
+
+      border-radius:
+        100% 0 100% 0;
+
+      background:
+        rgba(229,139,170,0.22);
+
+      animation:
+        fall linear infinite;
+    }
+
+
+    @keyframes fall {
+
+      to {
+
+        transform:
+          translate3d(
+            90px,
+            110vh,
+            0
+          )
+          rotate(360deg);
+      }
+    }
+
+
+
+    /* =====================================================
+       MAIN CONTENT
+       ===================================================== */
+
+    main {
+
+      position: relative;
+
+      z-index: 1;
+
+      width: min(100%, 820px);
+
+      margin: auto;
+
+      padding:
+        40px 20px 90px;
+    }
+
+
+    /* Every section gets a lot of breathing room */
+
+    section {
+
+      min-height: 78vh;
+
+      display: grid;
+
+      place-items: center;
+
+      padding:
+        40px 0;
+    }
+
+
+
+    /* =====================================================
+       HERO
+       ===================================================== */
+
+    .hero {
+
+      min-height: 92vh;
+
+      text-align: center;
+    }
+
+
+    .tiny-text {
+
+      display: inline-block;
+
+      color: var(--pink-dark);
+
+      font-size: 0.78rem;
+
+      letter-spacing: 0.14em;
+
+      text-transform: uppercase;
+
+      margin-bottom: 20px;
+    }
+
+
+    h1 {
+
+      font-family:
+        "Playfair Display",
+        serif;
+
+      font-size:
+        clamp(3rem, 12vw, 6rem);
+
+      line-height: 0.95;
+
+      letter-spacing: -0.05em;
+
+      font-weight: 500;
+    }
+
+
+    h1 span {
+
+      color: var(--pink-dark);
+    }
+
+
+    .hero-text {
+
+      max-width: 500px;
+
+      margin:
+        25px auto 0;
+
+      color: var(--text-soft);
+
+      font-size:
+        clamp(0.98rem, 3.8vw, 1.12rem);
+
+      line-height: 1.8;
+    }
+
+
+
+    /* =====================================================
+       BUTTON
+       ===================================================== */
+
+    .main-button {
+
+      margin-top: 32px;
+
+      border: none;
+
+      border-radius: 999px;
+
+      padding:
+        14px 24px;
+
+      background:
+        rgba(255,255,255,0.85);
+
+      color: var(--pink-dark);
+
+      font-family: inherit;
+
+      font-size: 0.95rem;
+
+      font-weight: 600;
+
+      cursor: pointer;
+
+      box-shadow:
+        var(--shadow);
+
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+
+    .main-button:hover {
+
+      transform:
+        translateY(-3px);
+
+      box-shadow:
+        0 25px 65px rgba(194,105,135,0.2);
+    }
+
+
+
+    /* =====================================================
+       CARDS
+       ===================================================== */
+
+    .card {
+
+      width: min(100%, 680px);
+
+      padding:
+        clamp(26px, 7vw, 48px);
+
+      border:
+        1px solid rgba(229,139,170,0.12);
+
+      border-radius:
+        var(--radius);
+
+      background:
+        var(--white);
+
+      backdrop-filter:
+        blur(16px);
+
+      box-shadow:
+        var(--shadow);
+    }
+
+
+    .section-label {
+
+      color:
+        var(--pink-dark);
+
+      font-size:
+        0.76rem;
+
+      letter-spacing:
+        0.13em;
+
+      text-transform:
+        uppercase;
+
+      margin-bottom:
+        15px;
+    }
+
+
+    h2 {
+
+      font-family:
+        "Playfair Display",
+        serif;
+
+      font-size:
+        clamp(2rem, 8vw, 3rem);
+
+      font-weight:
+        500;
+
+      letter-spacing:
+        -0.035em;
+
+      margin-bottom:
+        24px;
+    }
+
+
+    p {
+
+      color:
+        var(--text-soft);
+
+      font-size:
+        1rem;
+
+      line-height:
+        1.9;
+
+      margin-bottom:
+        16px;
+    }
+
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+
+
+    /* =====================================================
+       REVEAL CARDS
+       ===================================================== */
+
+    .reveal-list {
+
+      display:
+        grid;
+
+      gap:
+        12px;
+
+      margin-top:
+        25px;
+    }
+
+
+    .reveal {
+
+      border:
+        1px solid rgba(229,139,170,0.12);
+
+      border-radius:
+        18px;
+
+      background:
+        rgba(255,246,249,0.75);
+
+      overflow:
+        hidden;
+    }
+
+
+    .reveal-button {
+
+      width:
+        100%;
+
+      padding:
+        17px 18px;
+
+      border:
+        none;
+
+      background:
+        transparent;
+
+      color:
+        var(--text);
+
+      font-family:
+        inherit;
+
+      font-size:
+        0.95rem;
+
+      font-weight:
+        600;
+
+      text-align:
+        left;
+
+      cursor:
+        pointer;
+    }
+
+
+    .reveal-button::after {
+
+      content:
+        "+";
+
+      float:
+        right;
+
+      color:
+        var(--pink-dark);
+
+      font-size:
+        1.2rem;
+
+      transition:
+        transform 0.3s ease;
+    }
+
+
+    .reveal.open
+    .reveal-button::after {
+
+      transform:
+        rotate(45deg);
+    }
+
+
+    .answer {
+
+      max-height:
+        0;
+
+      overflow:
+        hidden;
+
+      transition:
+        max-height 0.55s
+        cubic-bezier(.22,1,.36,1);
+    }
+
+
+    .answer p {
+
+      padding:
+        0 18px 20px;
+    }
+
+
+
+    /* =====================================================
+       PROMISE CARDS
+       ===================================================== */
+
+    .promise-list {
+
+      display:
+        grid;
+
+      gap:
+        12px;
+
+      margin-top:
+        25px;
+    }
+
+
+    .promise {
+
+      padding:
+        18px;
+
+      border-radius:
+        18px;
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(255,255,255,0.9),
+          rgba(255,237,244,0.72)
+        );
+
+      border:
+        1px solid rgba(229,139,170,0.1);
+    }
+
+
+    .promise strong {
+
+      display:
+        block;
+
+      color:
+        var(--text);
+
+      margin-bottom:
+        6px;
+    }
+
+
+    .promise span {
+
+      color:
+        var(--text-soft);
+
+      font-size:
+        0.94rem;
+
+      line-height:
+        1.7;
+    }
+
+
+
+    /* =====================================================
+       HEART SECTION
+       ===================================================== */
+
+    .heart-section {
+
+      text-align:
+        center;
+    }
+
+
+    .heart-button {
+
+      width:
+        90px;
+
+      height:
+        90px;
+
+      margin:
+        20px auto 28px;
+
+      display:
+        grid;
+
+      place-items:
+        center;
+
+      border:
+        none;
+
+      border-radius:
+        50%;
+
+      background:
+        #ffffff;
+
+      color:
+        var(--pink-dark);
+
+      font-size:
+        32px;
+
+      cursor:
+        pointer;
+
+      box-shadow:
+        0 15px 50px rgba(194,105,135,0.15);
+
+      transition:
+        transform 0.25s ease;
+    }
+
+
+    .heart-button:hover {
+
+      transform:
+        scale(1.07);
+    }
+
+
+    .heart-button:active {
+
+      transform:
+        scale(0.9);
+    }
+
+
+    .heart-message {
+
+      max-height:
+        0;
+
+      opacity:
+        0;
+
+      overflow:
+        hidden;
+
+      transition:
+        max-height 0.8s ease,
+        opacity 0.5s ease;
+    }
+
+
+    .heart-message.show {
+
+      max-height:
+        400px;
+
+      opacity:
+        1;
+    }
+
+
+    .heart-message p {
+
+      max-width:
+        520px;
+
+      margin:
+        auto;
+    }
+
+
+    .signature {
+
+      margin-top:
+        30px;
+
+      color:
+        var(--pink-dark);
+
+      font-size:
+        0.95rem;
+    }
+
+
+
+    /* =====================================================
+       FOOTER
+       ===================================================== */
+
+    .footer {
+
+      min-height:
+        auto;
+
+      text-align:
+        center;
+
+      padding-top:
+        0;
+    }
+
+
+    .footer p {
+
+      font-size:
+        0.8rem;
+
+      opacity:
+        0.6;
+    }
+
+
+
+    /* =====================================================
+       SCROLL ANIMATION
+       ===================================================== */
+
+    .fade {
+
+      opacity:
+        0;
+
+      transform:
+        translateY(25px);
+
+      transition:
+        opacity 0.9s ease,
+        transform 0.9s cubic-bezier(.22,1,.36,1);
+    }
+
+
+    .fade.visible {
+
+      opacity:
+        1;
+
+      transform:
+        translateY(0);
+    }
+
+
+
+    /* =====================================================
+       MOBILE
+       ===================================================== */
+
+    @media (max-width: 600px) {
+
+      main {
+        padding:
+          30px 15px 70px;
+      }
+
+
+      section {
+        min-height:
+          75vh;
+      }
+
+
+      .card {
+        padding:
+          26px 22px;
+      }
+
+
+      .music-button {
+
+        top: 15px;
+        right: 15px;
+
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+
+
+    /* =====================================================
+       ACCESSIBILITY
+
+       If someone has requested reduced motion
+       on their device, don't overdo animations.
+       ===================================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      html {
+        scroll-behavior:
+          auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+
+        animation-duration:
+          0.01ms !important;
+
+        transition-duration:
+          0.01ms !important;
+      }
+    }
+
+  </style>
+</head>
+
+
+
+<body>
+
+
+  <!-- =====================================================
+       MUSIC
+
+       Keep audio.mp3 in the SAME folder as this index.html.
+
+       Example GitHub repository:
+
+       /
+       ├── index.html
+       └── audio.mp3
+
+       The browser will TRY to autoplay it when the page
+       opens.
+
+       Important:
+       Modern browsers can block autoplay with sound.
+       If that happens, the tiny button allows one-tap play.
+       ===================================================== -->
+
+  <audio
+    id="bgMusic"
+    src="audio.mp3"
+    loop
+    preload="auto">
+  </audio>
+
+
+
+  <!-- =====================================================
+       MUSIC BUTTON
+       ===================================================== -->
+
+  <button
+    class="music-button"
+    id="musicButton"
+    aria-label="Play or pause music"
+    title="Music">
+
+    ♫
+
+  </button>
+
+
+
+  <!-- =====================================================
+       FLOATING PETALS
+       ===================================================== -->
+
+  <div
+    class="petals"
+    id="petals">
+  </div>
+
+
+
+  <!-- =====================================================
+       MAIN WEBSITE
+       ===================================================== -->
+
+  <main>
+
+
+
+    <!-- ===================================================
+         HERO
+         =================================================== -->
+
+    <section class="hero">
+
+      <div class="fade">
+
+        <span class="tiny-text">
+          just something from me
+        </span>
+
+
+        <!-- ===============================================
+             CHANGE HER NICKNAME HERE
+             =============================================== -->
+
+        <h1>
+          hi <span>aaduu</span> 🤍
+        </h1>
+
+
+        <!-- ===============================================
+             CHANGE THIS TEXT
+             =============================================== -->
+
+        <p class="hero-text">
+
+          I made this little place for you <br>
+
+          You don't have to reply to it <br>
+
+          Just read it whenever you feel like it....
+
+        </p>
+
+
+        <button
+          class="main-button"
+          onclick="scrollToSection('heard')">
+
+          open it 🌸
+
+        </button>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ===================================================
+         SECTION 01
+         =================================================== -->
+
+    <section id="heard">
+
+      <div class="card fade">
+
+        <div class="section-label">
+          01 · what I listened
+        </div>
+
+
+        <h2>
+          I understand a little more now
+        </h2>
+
+
+        <!-- ===============================================
+             CUSTOMIZE THESE PARAGRAPHS
+             =============================================== -->
+
+        <p>
+
+          Aaduu mla sagla explain karun
+          mazi side prove ajibat karaychi nahiye
+
+          Tula kiti hurt feel zalay te samjtoy gg...
+
+        </p>
+
+
+        <p>
+
+          Mla samajtay ki maz bolna
+          fakt maza intention navhta
+
+          Te tula kiti feel zal
+          he  jast important hot...
+
+        </p>
+
+
+        <p>
+
+          Ani tula khup jast hurt zaly
+       
+          Tyachi responsibility purnpane mazi ahe...
+
+        </p>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ===================================================
+         SECTION 02
+         INTERACTIVE REVEAL CARDS
+         =================================================== -->
+
+    <section>
+
+      <div class="card fade">
+
+        <div class="section-label">
+          02 · Things I realised
+        </div>
+
+
+        <h2>
+          Tap them One by one
+        </h2>
+
+
+
+        <div class="reveal-list">
+
+
+
+          <!-- ===============================
+               CARD 1
+               =============================== -->
+
+          <div class="reveal">
+
+            <button class="reveal-button">
+
+              UNCONDITIONAL
+
+            </button>
+
+
+            <div class="answer">
+
+              <p>
+
+                Keleli madat hi nehmi unconditional without selfishness asayla havi
+                
+                 
+               Ani maz boln tyachya complete opposite hot
+                ani je ki khup chukich hot gg 
+
+              </p>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- ===============================
+               CARD 2
+               =============================== -->
+
+          <div class="reveal">
+
+            <button class="reveal-button">
+
+              BURDEN
+
+            </button>
+
+
+            <div class="answer">
+
+              <p>
+
+                Tu madat ghetliyes mhanun
+                tula guilty feeling aanun den barobar navht
+                ani return karaychi ghai
+                vatayla nako hoti 
+
+              </p>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- ===============================
+               CARD 3
+               =============================== -->
+
+          <div class="reveal">
+
+            <button class="reveal-button">
+
+              “intention navhta” he enough nahiye
+
+            </button>
+
+
+            <div class="answer">
+
+              <p>
+
+                Maza intention hurt karaycha navht
+                
+                Pan kharach hurt zalay  
+
+                Tyamule fakt mazya side ch justification denyapeksha
+                tuzi emotional baju pn samajna tyapeksha jast important ahe 
+
+              </p>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- ===============================
+               CARD 4
+               =============================== -->
+
+          <div class="reveal">
+
+            <button class="reveal-button">
+
+              UNKNOWN PERSON FEELING
+
+            </button>
+
+
+            <div class="answer">
+
+              <p>
+
+                Mla he sarvat jast samajlay
+
+                Tu mazyavr closest person mhanun wishwas thevlas 
+
+                ani maz behavior tula
+                anolkhi mansasarkha feel karavun gel 
+                
+                Je ki khup jast hurtful hot  
+              </p>
+
+            </div>
+
+          </div>
+
+
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ===================================================
+         SECTION 03
+         =================================================== -->
+
+    <section>
+
+      <div class="card fade">
+
+        <div class="section-label">
+          03 · what I will change
+        </div>
+
+
+        <h2>
+          Not only promises, But better actions
+        </h2>
+
+
+
+        <div class="promise-list">
+
+
+
+          <!-- ===============================
+               PROMISE 1
+               =============================== -->
+
+          <div class="promise">
+
+            <strong>
+              First, listen
+            </strong>
+
+            <span>
+
+              Tu emotional baju sangt astana
+              me lagech mazi side explain
+              ani justify karnar nahi
+
+            </span>
+
+          </div>
+
+
+
+          <!-- ===============================
+               PROMISE 2
+               =============================== -->
+
+          <div class="promise">
+
+            <strong>
+              Think before I speak (MOST IMPORTANT)
+            </strong>
+
+            <span>
+
+             Bolaychya aadhi me tya bolnyacha tula tras hoil ka 
+              ha vichar aadhi karil ani mg ch bolil 
+            </span>
+
+          </div>
+
+
+
+          <!-- ===============================
+               PROMISE 3
+               =============================== -->
+
+          <div class="promise">
+
+            <strong>
+              NO DISTRUST
+            </strong>
+
+            <span>
+
+              Parat ashi vagnuk mazyamadhe kadhich disnar nahi
+              jyamule tuza trust break hoil ani tuyza bhavna hurt hotil aadu 
+              
+           
+
+            </span>
+
+          </div>
+
+
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ===================================================
+         SECTION 04
+         =================================================== -->
+
+    <section>
+
+      <div class="card fade">
+
+        <div class="section-label">
+          04 · one last thing 
+        </div>
+
+
+        <h2>
+          Nothing.
+        </h2>
+
+
+        <!-- ===============================================
+             THIS IS IMPORTANT:
+             No pressure on her to reply.
+             =============================================== -->
+
+        <p>
+
+          Tula hyavr lagech reply karaychi garaj nahiye 
+
+          Mla lagech maf karaychi garaj nahiye
+
+          Take your time mau me tuzyasobat tuzyasathi ahe g mau
+          
+
+        </p>
+
+
+        <p>
+
+          Me he tu parat mazyashi
+          bolav mhanun lihit nahiye
+
+          Tu jevha bolavasa vatel 
+          tevha me ahe tuzyajaval mau 
+
+        </p>
+
+
+        <p>
+
+          Thats it aadu
+
+        </p>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ===================================================
+         SECTION 05
+         INTERACTIVE HEART
+         =================================================== -->
+
+    <section>
+
+      <div class="card heart-section fade">
+
+        <div class="section-label">
+          05 · At the end
+        </div>
+
+
+        <!-- ===============================================
+             CLICK THIS HEART
+             =============================================== -->
+
+        <button
+          class="heart-button"
+          id="heartButton"
+          aria-label="Open final message">
+
+          ♡
+
+        </button>
+
+
+
+        <div
+          class="heart-message"
+          id="heartMessage">
+
+          <!-- =============================================
+               FINAL MESSAGE
+               CHANGE THIS HOWEVER YOU WANT
+               ============================================= -->
+
+          <p>
+
+            I really care about you g Aaduu ❤️
+
+            <br><br>
+
+            Ani atta mla kahich force karaycha nahiye
+
+            Tu je feel kartiyes
+            tyala vel ani space milayla havi
+
+            <br><br>
+
+            Fakt he tula mahit asava
+            evdhach 
+
+          </p>
+
+
+          <div class="signature">
+
+            from your Dumblu...
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ===================================================
+         FOOTER
+         =================================================== -->
+
+    <section class="footer">
+
+      <div class="fade">
+
+        <p>
+
+         ...you can close this whenever you want....
+
+        </p>
+
+      </div>
+
+    </section>
+
+
+
+  </main>
+
+
+
+  <!-- =====================================================
+       JAVASCRIPT
+       ===================================================== -->
+
+  <script>
+
+
+    /* =====================================================
+       MUSIC
+       ===================================================== */
+
+    const music =
+      document.getElementById("bgMusic");
+
+    const musicButton =
+      document.getElementById("musicButton");
+
+
+
+    /*
+      Changes the music button appearance.
+    */
+
+    function setMusicState(isPlaying) {
+
+      if (isPlaying) {
+
+        musicButton.textContent = "Ⅱ";
+
+        musicButton.classList.add("playing");
+
+      }
+
+      else {
+
+        musicButton.textContent = "♫";
+
+        musicButton.classList.remove("playing");
+
+      }
+
+    }
+
+
+
+    /*
+      Try to start the music.
+
+      Some browsers will allow this.
+      Some browsers will block autoplay with sound.
+
+      We handle both situations gracefully.
+    */
+
+    async function tryAutoplay() {
+
+      try {
+
+        await music.play();
+
+        setMusicState(true);
+
+      }
+
+      catch (error) {
+
+        /*
+          Autoplay was blocked.
+
+          That's okay.
+
+          The music button will still work.
+        */
+
+        setMusicState(false);
+
+      }
+
+    }
+
+
+
+    /*
+      Music button:
+      Play / Pause
+    */
+
+    musicButton.addEventListener(
+      "click",
+      async function () {
+
+        if (music.paused) {
+
+          try {
+
+            await music.play();
+
+            setMusicState(true);
+
+          }
+
+          catch (error) {
+
+            setMusicState(false);
+
+          }
+
+        }
+
+        else {
+
+          music.pause();
+
+          setMusicState(false);
+
+        }
+
+      }
+    );
+
+
+
+    /*
+      Try autoplay when page loads.
+    */
+
+    window.addEventListener(
+      "load",
+      tryAutoplay
+    );
+
+
+
+    /*
+      If autoplay was blocked,
+      try again after the user's first
+      interaction with the page.
+
+      This helps on browsers that permit
+      playback after interaction.
+    */
+
+    let interactionTried = false;
+
+
+    document.addEventListener(
+      "pointerdown",
+
+      async function () {
+
+        if (
+          interactionTried ||
+          !music.paused
+        ) {
+          return;
+        }
+
+
+        interactionTried = true;
+
+
+        try {
+
+          await music.play();
+
+          setMusicState(true);
+
+        }
+
+        catch (error) {
+
+          setMusicState(false);
+
+        }
+
+      },
+
+      {
+        once: true
+      }
+    );
+
+
+
+    /* =====================================================
+       SMOOTH SCROLL
+       ===================================================== */
+
+    function scrollToSection(id) {
+
+      const section =
+        document.getElementById(id);
+
+      if (!section) {
+        return;
+      }
+
+
+      section.scrollIntoView({
+        behavior: "smooth"
+      });
+
+    }
+
+
+
+    /* =====================================================
+       SCROLL REVEAL ANIMATION
+       ===================================================== */
+
+    const fadeElements =
+      document.querySelectorAll(".fade");
+
+
+    const observer =
+      new IntersectionObserver(
+
+        function (entries) {
+
+          entries.forEach(
+            function (entry) {
+
+              if (entry.isIntersecting) {
+
+                entry.target.classList.add(
+                  "visible"
+                );
+
+                observer.unobserve(
+                  entry.target
+                );
+
+              }
+
+            }
+          );
+
+        },
+
+        {
+          threshold: 0.12
+        }
+
+      );
+
+
+    fadeElements.forEach(
+      function (element) {
+
+        observer.observe(element);
+
+      }
+    );
+
+
+
+    /* =====================================================
+       INTERACTIVE REVEAL CARDS
+       ===================================================== */
+
+    const revealCards =
+      document.querySelectorAll(".reveal");
+
+
+    revealCards.forEach(
+      function (card) {
+
+        const button =
+          card.querySelector(
+            ".reveal-button"
+          );
+
+        const answer =
+          card.querySelector(
+            ".answer"
+          );
+
+
+        button.addEventListener(
+          "click",
+          function () {
+
+            const alreadyOpen =
+              card.classList.contains(
+                "open"
+              );
+
+
+            /*
+              Close other cards first.
+            */
+
+            revealCards.forEach(
+              function (otherCard) {
+
+                if (
+                  otherCard !== card
+                ) {
+
+                  otherCard.classList.remove(
+                    "open"
+                  );
+
+                  otherCard.querySelector(
+                    ".answer"
+                  ).style.maxHeight =
+                    null;
+
+                }
+
+              }
+            );
+
+
+            /*
+              Open / close this card.
+            */
+
+            if (!alreadyOpen) {
+
+              card.classList.add(
+                "open"
+              );
+
+              answer.style.maxHeight =
+                answer.scrollHeight +
+                "px";
+
+            }
+
+            else {
+
+              card.classList.remove(
+                "open"
+              );
+
+              answer.style.maxHeight =
+                null;
+
+            }
+
+          }
+        );
+
+      }
+    );
+
+
+
+    /* =====================================================
+       HEART INTERACTION
+       ===================================================== */
+
+    const heartButton =
+      document.getElementById(
+        "heartButton"
+      );
+
+
+    const heartMessage =
+      document.getElementById(
+        "heartMessage"
+      );
+
+
+    heartButton.addEventListener(
+      "click",
+      function () {
+
+        const isShowing =
+          heartMessage.classList.toggle(
+            "show"
+          );
+
+
+        if (isShowing) {
+
+          heartButton.textContent =
+            "♥";
+
+        }
+
+        else {
+
+          heartButton.textContent =
+            "♡";
+
+        }
+
+      }
+    );
+
+
+
+    /* =====================================================
+       FLOATING PETALS
+       ===================================================== */
+
+    const petals =
+      document.getElementById(
+        "petals"
+      );
+
+
+    /*
+      Creates 18 tiny floating petals.
+
+      You can change 18 to something like 10
+      or 25 if you want fewer/more.
+    */
+
+    for (
+      let i = 0;
+      i < 18;
+      i++
+    ) {
+
+      const petal =
+        document.createElement(
+          "span"
+        );
+
+
+      petal.className =
+        "petal";
+
+
+      /*
+        Random horizontal position
+      */
+
+      petal.style.left =
+        Math.random() *
+        100 +
+        "%";
+
+
+      /*
+        Random falling speed
+      */
+
+      petal.style.animationDuration =
+        (8 + Math.random() * 10) +
+        "s";
+
+
+      /*
+        Random starting point
+      */
+
+      petal.style.animationDelay =
+        (-Math.random() * 12) +
+        "s";
+
+
+      /*
+        Random transparency
+      */
+
+      petal.style.opacity =
+        (
+          0.15 +
+          Math.random() *
+          0.25
+        ).toFixed(2);
+
+
+      petals.appendChild(
+        petal
+      );
+
+    }
+
+  </script>
+
+</body>
+</html>
